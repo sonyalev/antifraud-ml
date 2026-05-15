@@ -1,0 +1,61 @@
+{
+  "group1": {
+    "active": true,
+    "target_shops": ["505"],
+    "rules": [
+      {
+        "description": "15.05",
+        "logic": "AND",
+        "conditions": [
+          {"feature": "tx_count_24h", "op": ">", "value": 2},
+          {"feature": "amount", "op": ">", "value": 10000}
+        ],
+        "action": "BLOCK"
+      }
+    ]
+  },
+
+  "group2": {
+    "active": true,
+    "target_shops": ["22284", "16933"],
+    "rules": [
+      {
+        "description": "",
+        "logic": "AND",
+        "conditions": [
+          {"feature": "merchant_token_type", "op": "==", "value": "1-click"},
+          {"feature": "ip_country", "op": "in", "value": "FRA"}
+        ],
+        "action": "BLOCK"
+      }
+    ]
+  },
+
+
+
+  "group3": {
+  "active": true,
+  "target_shops": ["20241"],
+  "rules": [
+    {
+      "description": "test block shop",
+      "logic": "OR",
+      "conditions": [
+        {
+          "feature": "amount",
+          "op": ">",
+          "value": 0
+        }
+      ],
+      "action": "REVIEW"
+    }
+  ]
+}
+
+
+
+
+
+}
+
+
