@@ -35,9 +35,6 @@ def preprocess_data(df):
         df['user_agent'] = df['user_agent'].replace('<null>', 'empty_ua').fillna('empty_ua')
         df['is_bot_suspicious'] = (df['user_agent'] == 'empty_ua').astype(int)
 
-    if 'device' in df.columns:
-        df['device'] = df['device'].replace('<null>', 'empty_device').fillna('empty_device')
-        df['is_bot_suspicious_2'] = (df['device'] == 'empty_device').astype(int)
 
     if 'error_code' in df.columns:
         df['error_code'] = df['error_code'].fillna('no_error').astype(str)
@@ -45,5 +42,17 @@ def preprocess_data(df):
 
     df['antifraud_applied'] = df['error_code'].astype(str).str.startswith('4')
     df['antifraud_applied'] = df['antifraud_applied'].astype(int)
+
+    #нові часові ознаки
+    df['order_created_at'] = pd.to_datetime(df['order_created_at'], errors='coerce')
+    #година доби (від 0 до 23)
+    df['tx_hour'] = df['order_created_at'].dt.hour
+
+    #день тижня
+    df['tx_dayofweek'] = df['order_created_at'].dt.dayofweek
+
+    df['customer_historical_tx_count'] = df.groupby('customer_account_id').cumcount()
+    df['is_new_customer'] = (df['customer_historical_tx_count'] == 0).astype(int)
+
 
     return df

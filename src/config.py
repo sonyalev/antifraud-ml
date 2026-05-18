@@ -4,21 +4,23 @@ TARGET = 'antifraud_applied'
 
 NUM_FEATURES = [
     'tx_count_24h',
-    'unique_cards_per_ca_1h',
-    'unique_countries_1h',
-    'unique_bin_countries_1h',
+    'unique_cards_per_ca_7d',
+    'unique_countries_24h',
+    'unique_bin_countries_24h',
     'time_since_last_tx',
     'cascade_number',
     'amount',
     'card_exp_relative_scaled',
+    'tx_hour',
+    'tx_dayofweek',
+    'customer_historical_tx_count',
+    'is_new_customer'
 
 ]
 
 CAT_FEATURES = [
     'is_country_match',
     'is_bot_suspicious',
-    'is_bot_suspicious_2',
-    'customer_account_id',
     'shop_id',
     'transaction_type',
     'merchant_token_type',
@@ -45,6 +47,7 @@ CAT_FEATURES = [
 ]
 
 DROP_FEATURES = [
+    'customer_account_id',
     'psp_order_id',
     'order_id' ,
     'order_created_at',

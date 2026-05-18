@@ -85,7 +85,7 @@ class AntiFraudSimulator:
             # 2 перевірка глобальних правил
             for group_key, group_data in global_rules.items():
                 res_dec, res_reas = self.evaluate_rule_group(row, group_data, group_key)
-                if res_dec != "ALLOW":  # Зупиняємося, якщо BLOCK, REVIEW або 3DS
+                if res_dec != "ALLOW":  # зупиняємося, якщо BLOCK, REVIEW або 3DS
                     decision, reason = res_dec, res_reas
                     break
 
@@ -108,6 +108,25 @@ class AntiFraudSimulator:
 
                 prob = model.predict_proba(X_single)[0][1]
                 ml_risk_score = f"{prob:.4f}"
+
+                if prob >= 0.70:  # поріг
+                    reason = f"ML: Critical Risk Score ({prob * 100:.1f}%)"
+
+                    # виклик функції пояснення SHAP
+                    from src.explain import explain_single_transaction
+                    analysis_result = explain_single_transaction(row, model, features_list)
+
+                    print(f"\n     поріг ML-score: {prob * 100:.2f}%")
+                    print("    Головні чинники формування ризику моделі:")
+
+                    for factor in analysis_result.get("risk_factors", []):
+                        print(
+                            f"          [{factor['feature']}] = {factor['value']} (внесок: +{factor['shap_value']:.4f})")
+
+                    if analysis_result.get("suggested_rule"):
+                        print("      рекомендоване JSON-правило:")
+                        print(json.dumps(analysis_result["suggested_rule"], indent=8, ensure_ascii=False))
+                        print()
 
             if decision == "BLOCK":
                 status_icon = "🔴"

@@ -17,24 +17,24 @@ def add_velocity_features(df):
     df['tx_count_24h'] = res1.reset_index(level=0, drop=True)
 
     # 2
-    print("\nunique_cards_per_ca_1h")
+    print("\nunique_cards_per_ca_7d")
     # факторизуємо, щоб коректно оброблювалось rolling
     df['card_id_numeric'] = pd.factorize(df['card_id'])[0]
-    res2 = df.groupby('customer_account_id').rolling('1h')['card_id_numeric'].nunique()
-    df['unique_cards_per_ca_1h'] = res2.reset_index(level=0, drop=True)
+    res2 = df.groupby('customer_account_id').rolling('7d')['card_id_numeric'].nunique()
+    df['unique_cards_per_ca_7d'] = res2.reset_index(level=0, drop=True)
     df = df.drop(columns=['card_id_numeric'])
 
     # 3
-    print("\nunique_countries_1h")
+    print("\nunique_countries_24h")
     df['country_numeric'] = pd.factorize(df['ip_country'])[0]
-    res4 = df.groupby('customer_account_id').rolling('1h')['country_numeric'].nunique()
-    df['unique_countries_1h'] = res4.reset_index(level=0, drop=True)
+    res4 = df.groupby('customer_account_id').rolling('24h')['country_numeric'].nunique()
+    df['unique_countries_24h'] = res4.reset_index(level=0, drop=True)
 
     # 4
-    print("\nunique_bin_countries_1h")
+    print("\nunique_bin_countries_24h")
     df['bin_country_numeric'] = pd.factorize(df['card_country'])[0]
     res5 = df.groupby('customer_account_id').rolling('24h')['bin_country_numeric'].nunique()
-    df['unique_bin_countries_1h'] = res5.reset_index(level=0, drop=True)
+    df['unique_bin_countries_24h'] = res5.reset_index(level=0, drop=True)
 
     df = df.drop(columns=['country_numeric', 'bin_country_numeric'])
 
@@ -47,6 +47,7 @@ def add_velocity_features(df):
         .dt.total_seconds()
         .fillna(999999)
     )
+
 
     # повертаємо початковий хронологічний порядок
     df = df.sort_index().reset_index(drop=True)

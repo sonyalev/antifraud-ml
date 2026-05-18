@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
+import shap
 
 
 def analyze_feature_importance(model, feature_names, output_path="reports/"):
@@ -30,3 +31,7 @@ def analyze_feature_importance(model, feature_names, output_path="reports/"):
     plt.tight_layout()
 
     return fi_df
+
+
+
+
