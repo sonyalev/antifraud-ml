@@ -5,7 +5,7 @@ import random
 
 def generate_card_ids(df):
 
-    df = df.copy()
+    df = df.copy()     # копіюємо датасет
     unique_customers = df['customer_account_id'].unique()
     customer_to_cards = {}
 
@@ -17,6 +17,7 @@ def generate_card_ids(df):
         cards = [f"{uuid.uuid4().hex[:36]}" for _ in range(num_cards)]
         customer_to_cards[cid] = cards
 
+    # сторюємо нову колонку
     df['card_id'] = df['customer_account_id'].apply(lambda x: random.choice(customer_to_cards[x]))
 
     return df

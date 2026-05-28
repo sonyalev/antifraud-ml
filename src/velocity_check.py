@@ -4,7 +4,7 @@ import pandas as pd
 
 def add_velocity_features(df):
     df['order_created_at'] = pd.to_datetime(df['order_created_at'], errors='coerce')
-    df = df.sort_values('order_created_at')
+    df = df.sort_values('order_created_at') #обовязково сортуємо
 
     # унікальний ключ для кожного рядка
     df['unique_time'] = df['order_created_at'] + pd.to_timedelta(np.arange(len(df)), unit='us')

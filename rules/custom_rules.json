@@ -1,19 +1,49 @@
 {
-  "group1": {
+  "TC": {
     "active": true,
-    "target_shops": ["505"],
+    "target_shops": ["17444", "16938"],
     "rules": [
       {
-        "description": "15.05",
+        "description": "TC-01",
         "logic": "AND",
         "conditions": [
-          {"feature": "tx_count_24h", "op": ">", "value": 2},
-          {"feature": "amount", "op": ">", "value": 10000}
+          {"feature": "bank", "op": "==", "value": "JSC UNIVERSAL BANK"}
         ],
         "action": "BLOCK"
+      },
+      {
+        "description": "TC-02",
+        "logic": "AND",
+        "conditions": [
+          {"feature": "transaction_type", "op": "==", "value": "first"},
+          {"feature": "is_secured", "op": "==", "value": "False"}
+        ],
+        "action": "Force3DS"
+      },
+      {
+        "description": "TC-03",
+        "logic": "AND",
+        "conditions": [
+          {"feature": "bank", "op": "==", "value": "OTP BANKA DD"},
+          {"feature": "cardbrand", "op": "==", "value": "VISA"},
+          {"feature": "ml_risk_score", "op": ">=", "value": 0.9}
+        ],
+        "action": "REVIEW"
+      },
+      {
+        "description": "TC-04",
+        "logic": "AND",
+        "conditions": [
+          {"feature": "transaction_type", "op": "==", "value": "first"},
+          {"feature": "tx_count_24h", "op": ">=", "value": 2}
+        ],
+        "action": "REVIEW"
       }
     ]
   },
+
+
+
 
   "group2": {
     "active": true,
@@ -28,6 +58,8 @@
         ],
         "action": "BLOCK"
       }
+
+
     ]
   },
 

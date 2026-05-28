@@ -1,11 +1,13 @@
 from catboost import CatBoostClassifier
-from sklearn.model_selection import train_test_split
 from src.config import FEATURES, CAT_FEATURES, TARGET
 
 
 def train_model(df):
+    # сортуємо
     df = df.sort_values('order_created_at')
 
+    # виділяємо з загального датасету лише ті FEATURES,
+    # які були затверджені в config.py як інформативні для навчання моделі
     X = df[FEATURES]
     X[CAT_FEATURES] = X[CAT_FEATURES].astype(str).fillna('nan')
     y = df[TARGET].astype(int)
@@ -22,22 +24,25 @@ def train_model(df):
 
     model = CatBoostClassifier(
         iterations=2000,                # early_stopping зупинить, коли треба
-        learning_rate=0.05,             # менший рейт — точніша настройка (але довше вчиться)
-        depth=10,                        # глибина 6-8 — оптимально. 10+ часто веде до перенавчання
+        learning_rate=0.05,             # менший рейт — точніша настройка, але довше вчиться
+        depth=10,                       # 10 було обрано після оптимізація гіперпараметрів
         l2_leaf_reg=5,                  # захист від перенавчання
-        scale_pos_weight=fraud_weight,  # ВАЖЛИВО: кажемо моделі, що фрод важливіший
+        scale_pos_weight=fraud_weight,  # кажемо моделі, що фрод важливіший
         eval_metric='AUC',
         use_best_model=True,            # залишити ваги з кращої ітерації
         random_seed=42,
         verbose=100
     )
 
+    # запускаємо тренування моделі
     model.fit(
         X_train, y_train,
         cat_features=CAT_FEATURES,
         eval_set=(X_test, y_test),
+        # якщо протягом 100 ітерацій поспіль якість моделі на тестовому наборі eval_set перестане покращуватися,
+        # алгоритм автоматично зупинить навчання
+        # це економить час процесора та гарантує вибір найкращої моделі
         early_stopping_rounds=100
     )
 
-    # model.save_model('models/v1.cbm')
     return model, X_test, y_test

@@ -59,12 +59,13 @@ CUSTOM_PATH = 'rules/custom_rules.json'
 
 
 def main():
-    print("====== ІМІТАЦІЯ ТРАНЗАКЦІЙ ======\n")
+    print("Розрахунок динамічних ознак\n")
 
-    df = pd.read_csv('data/dat_20.csv')
+    df = pd.read_csv('data/TC-03.csv')
     df = preprocess_data(df)
     df = generate_card_ids(df)
     df = add_velocity_features(df)
+    df.to_csv('data/t_tc.csv', index=False)
 
     model = CatBoostClassifier()
     model.load_model('models/v_01.cbm')
@@ -73,7 +74,7 @@ def main():
 
     print("\n====== ЗВІТ ======")
     print(report['decision'].value_counts())
-    print("\nзаблоковані ордери та причини:")
+    print("\nЗаблоковані ордери та причини:")
     print(report[report['decision'] == 'BLOCK'][['psp_order_id', 'reason']].head())
 
 
