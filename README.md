@@ -4,6 +4,7 @@
 
 ```python
 
+
 GLOBAL_PATH = 'rules/global_rules.json'
 CUSTOM_PATH = 'rules/custom_rules.json'
 

@@ -22,6 +22,8 @@ l/reports/
 *.png
 *.pdf
 
+l/
+
 .idea/
 .vscode/
 catboost_info/
