@@ -1,0 +1,74 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Налаштування стилю для дипломної роботи
+sns.set_theme(style="whitegrid")
+plt.rcParams.update({
+    'font.size': 12,
+    'axes.labelsize': 14,
+    'axes.titlesize': 16,
+    'figure.titlesize': 18
+})
+
+SOURCE_COL = 'error_code'
+TARGET_COL = 'antifraud_applied'
+
+print(f"Завантаження колонки '{SOURCE_COL}' з датасету...")
+# Завантажуємо тільки error_code, щоб не перевантажувати пам'ять 6 мільйонами рядків
+df = pd.read_csv('data/train.csv', usecols=[SOURCE_COL])
+
+print("Формування цільової змінної за логікою антифрод-систем...")
+# Твоя логіка: якщо код помилки починається з '4' -> це спрацювання антифроду (1), інакше (0)
+df[TARGET_COL] = df[SOURCE_COL].astype(str).str.startswith('4').astype(int)
+
+print("Розрахунок пропорцій дисбалансу класів...")
+# Абсолютні значення (кількість транзакцій)
+absolute_counts = df[TARGET_COL].value_counts()
+# Відсоткові значення (%)
+percentage_counts = df[TARGET_COL].value_counts(normalize=True) * 100
+
+# Перевіряємо наявність обох класів (0 та 1) для безпечного виведення підписів
+count_0 = absolute_counts.get(0, 0)
+count_1 = absolute_counts.get(1, 0)
+pct_0 = percentage_counts.get(0, 0.0)
+pct_1 = percentage_counts.get(1, 0.0)
+
+# 2. Ініціалізація графіка
+plt.figure(figsize=(8, 6))
+
+# Побудова стовпчиків (зелений — легітимні, червоний — заблоковані антифродом)
+ax = sns.barplot(
+    x=percentage_counts.index,
+    y=percentage_counts.values,
+    palette=['#80aaff', '#ffb3b3']
+)
+
+# 3. Академічне оформлення для текстової частини диплома
+plt.ylabel('Частка від загального обсягу даних (%)', labelpad=10)
+
+# Динамічні підписи із реальними обчисленими цифрами з твого 6-млн масиву
+plt.xticks(
+    [0, 1],
+    [f"Легітимні\n{count_0:,}",
+     f"Заблоковані антифродом\n{count_1:,}"]
+)
+
+plt.ylim(0, 110)
+
+# 4. Додавання відсоткових міток над стовпчиками
+ax.text(0, pct_0 + 2, f"{pct_0:.2f}%", ha='center', va='bottom', fontweight='bold', fontsize=12)
+ax.text(1, pct_1 + 2, f"{pct_1:.2f}%", ha='center', va='bottom', fontweight='bold', fontsize=12)
+
+plt.tight_layout()
+
+# 5. Зберігаємо у високій якості
+plt.savefig('fraud_imbalance_distribution.png', dpi=300)
+plt.show()
+
+print("Графік №1 успішно побудовано за новою логікою!")
+
+
+
+
+

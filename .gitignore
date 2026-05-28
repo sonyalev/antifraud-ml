@@ -18,7 +18,7 @@ models/
 *.pkl
 *.h5
 
-reports/
+l/reports/
 *.png
 *.pdf
 

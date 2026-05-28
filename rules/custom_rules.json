@@ -17,7 +17,7 @@
 
   "group2": {
     "active": true,
-    "target_shops": ["22284", "16933"],
+    "target_shops": ["20551", "16933"],
     "rules": [
       {
         "description": "",
@@ -35,7 +35,7 @@
 
   "group3": {
   "active": true,
-  "target_shops": ["20241"],
+  "target_shops": ["19431"],
   "rules": [
     {
       "description": "test block shop",
@@ -50,9 +50,28 @@
       "action": "REVIEW"
     }
   ]
-}
+},
 
 
+
+  "high_risk_score_policy": {
+    "active": true,
+    "target_shops": ["20551"],
+    "rules": [
+      {
+        "description": "Block transactions with Risk Score higher than 90% for this shop",
+        "logic": "AND",
+        "action": "BLOCK",
+        "conditions": [
+          {
+            "feature": "ml_risk_score",
+            "op": ">",
+            "value": 0.90
+          }
+        ]
+      }
+    ]
+  }
 
 
 

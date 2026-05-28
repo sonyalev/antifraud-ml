@@ -100,7 +100,7 @@ def explain_single_transaction(row_data, model, features_list=FEATURES, num_cols
 
             suggested_rule = {
                 "rule_id": f"AUTO_SHAP_{main_feature.upper()}_{int(time.time()) % 1000}",
-                "description": f"Автоматичне правило на основі аналізу SHAP для {main_feature}",
+                "description": f"Згенероване правило на основі аналізу SHAP для {main_feature}",
                 "status": "active",
                 "condition": {
                     "feature": main_feature,
