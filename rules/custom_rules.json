@@ -40,70 +40,8 @@
         "action": "REVIEW"
       }
     ]
-  },
-
-
-
-
-  "group2": {
-    "active": true,
-    "target_shops": ["20551", "16933"],
-    "rules": [
-      {
-        "description": "",
-        "logic": "AND",
-        "conditions": [
-          {"feature": "merchant_token_type", "op": "==", "value": "1-click"},
-          {"feature": "ip_country", "op": "in", "value": "FRA"}
-        ],
-        "action": "BLOCK"
-      }
-
-
-    ]
-  },
-
-
-
-  "group3": {
-  "active": true,
-  "target_shops": ["19431"],
-  "rules": [
-    {
-      "description": "test block shop",
-      "logic": "OR",
-      "conditions": [
-        {
-          "feature": "amount",
-          "op": ">",
-          "value": 0
-        }
-      ],
-      "action": "REVIEW"
-    }
-  ]
-},
-
-
-
-  "high_risk_score_policy": {
-    "active": true,
-    "target_shops": ["20551"],
-    "rules": [
-      {
-        "description": "Block transactions with Risk Score higher than 90% for this shop",
-        "logic": "AND",
-        "action": "BLOCK",
-        "conditions": [
-          {
-            "feature": "ml_risk_score",
-            "op": ">",
-            "value": 0.90
-          }
-        ]
-      }
-    ]
   }
+
 
 
 
